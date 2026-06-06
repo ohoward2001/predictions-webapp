@@ -1,0 +1,203 @@
+<div class="app">
+  <header>
+    <div class="header-inner">
+      <div class="trophy">🏆</div>
+      <div>
+        <h1>World Cup 2026 Predictions</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ RULES PAGE ═══════════════ -->
+  <main *ngIf="page === 'rules'" class="page rules-page">
+    <div class="card">
+      <h2>Rules:</h2>
+      <ul *ngIf="!knockouts">
+        <li>£5 entry</li>
+        <li>Winner gets 50% of the pot, 2nd gets 30% and 3rd gets 20%</li>
+        <li>Complete this form to send me your predictions</li>
+        <li>For now you will only predict the group stage games</li>
+        <li>Knockout stages predictions will be completed once all knockout stage fixtures are known</li>
+        <li>10 points for correct score, 5 points for correct result, 1 bonus point for getting the correct number of goals 1 team scores</li>
+        <li>E.g. Actual score England 3-0 France</li>
+        <li>Predicting 3-0 would score 10 points</li>
+        <li>Predicting 3-1 would score 6 points</li>
+        <li>Predicting 2-1 would score 5 points</li>
+        <li>Predicting 0-0 would score 1 point</li>
+        <li>Deadline for group stage predictions is Thursday 11th June 8pm</li>
+        <li>This form does not save progress, so you will have to predict and submit all group stage games in one go</li>
+      </ul>
+      <ul *ngIf="knockouts">
+        <li>You will now predict the scores for the whole knockout stage right the way through to the final</li>
+        <li>Score predictions are after 90 minutes so draws are still possible</li>
+        <li>For the Round of 16 the same scoring rules apply (10 for correct score, 5 for correct result and 1 bonus point for the right number of goals scored by only one of the teams)</li>
+        <li>For the quarter finals onwards, bonus points are awarded before a ball is kicked for each correct team you have playing in the game (5 points for one correct team, 10 for both)</li>
+        <li>You can still score points if only one of the teams was correctly predicted to be in the match. E.g. you correctly predicted England in the quarter final but got their opponent wrong. If you predicted England to beat Spain 4-0, but England beat Poland 4-0 instead, you cannot get the usual 10 points because you didn't have both teams correct but you will get 6 points for a correct result (England will win in the quarter final) and correct number of England goals scored (4). You cannot get a bonus point for getting the correct number of goals scored by a team you did not predict would be in the game. </li>
+        <li>When a match occurs where you predicted neither team you cannot score any points.</li>
+        <li>A final 5 point bonus is awarded for predicting the winner of the tournament (if you put the final to be a draw after 90 mins please also put who you think will win in extra time).</li>
+      </ul>
+      <h2>Thank you for playing! Click start to enter predictions form</h2>
+      <button class="btn-primary" (click)="goToStart()">Start</button>
+    </div>
+  </main>
+
+  <!-- ═══════════════ GROUP STAGE PAGE ═══════════════ -->
+  <main *ngIf="page === 'group'" class="page group-page">
+
+    <div *ngIf="!submitted">
+      <div class="card details-card">
+        <h2>Your Details</h2>
+        <div class="field-row">
+          <label>Name</label>
+          <input type="text" [(ngModel)]="name" placeholder="Your name" />
+        </div>
+      </div>
+
+      <div *ngFor="let group of groupsByLetter" class="group-block">
+        <h3 class="group-heading">Group {{ group.letter }}</h3>
+        <div *ngFor="let fixture of group.fixtures; trackBy: trackById" class="fixture-row">
+          <div class="fixture-meta">
+            <span class="fixture-date">{{ fixture.date }}</span>
+            <span class="fixture-venue">{{ fixture.venue }}</span>
+          </div>
+          <div class="fixture-scores">
+            <span class="team home-team">{{ fixture.home }}</span>
+            <input
+              class="score-input"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="2"
+              [ngModel]="fixture.homeScore ?? ''"
+              (ngModelChange)="fixture.homeScore = $event === '' ? null : +$event"
+              placeholder="-"
+            />
+            <span class="score-sep">–</span>
+            <input
+              class="score-input"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="2"
+              [ngModel]="fixture.awayScore ?? ''"
+              (ngModelChange)="fixture.awayScore = $event === '' ? null : +$event"
+              placeholder="-"
+            />
+            <span class="team away-team">{{ fixture.away }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="submit-area card">
+        <p *ngIf="!allGroupFilled" class="hint">Fill in all {{ groupFixtures.length }} fixtures to submit.</p>
+        <p *ngIf="!name.trim()" class="hint">Please enter your name above.</p>
+        <p *ngIf="submitError" class="error">Something went wrong — please try again.</p>
+        <button
+          class="btn-primary"
+          [disabled]="!allGroupFilled || !name.trim() || submitting"
+          (click)="submitGroup()"
+        >
+          {{ submitting ? 'Submitting...' : 'Submit Group Stage Predictions' }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="submitted" class="card success-card">
+      <div class="success-icon">✅</div>
+      <h2>Predictions Submitted!</h2>
+      <p>Thanks <strong>{{ name }}</strong>, your group stage predictions have been sent. Good luck!</p>
+      <button class="btn-secondary" (click)="resetAll()">Submit another entry</button>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════ KNOCKOUTS PAGE ═══════════════ -->
+  <main *ngIf="page === 'knockouts'" class="page knockouts-page">
+
+    <div *ngIf="!knockoutSubmitted">
+      <div class="card details-card">
+        <h2>Your Details</h2>
+        <div class="field-row">
+          <label>Name</label>
+          <input type="text" [(ngModel)]="name" placeholder="Your name" />
+        </div>
+        <div class="field-row">
+          <label>Email</label>
+          <input type="email" [(ngModel)]="email" placeholder="your@email.com" />
+        </div>
+      </div>
+
+      <div class="round-progress">
+        <div
+          *ngFor="let r of knockoutRounds"
+          class="round-pip"
+          [class.active]="r === knockoutRound"
+          [class.done]="knockoutRounds.indexOf(r) < knockoutRounds.indexOf(knockoutRound)"
+        >{{ labelFor(r) }}</div>
+      </div>
+
+      <h3 class="round-heading">{{ roundLabel }}</h3>
+
+      <div class="card knockout-info" *ngIf="knockoutRound === 'R32'">
+        <p>Predict the score for each match after 90 minutes. If you predict a draw, you must also choose who wins in extra time / penalties.</p>
+      </div>
+
+      <div *ngFor="let fixture of currentKnockoutFixtures; trackBy: trackById" class="fixture-row knockout-fixture">
+        <div class="fixture-scores">
+          <span class="team home-team">{{ fixture.home }}</span>
+          <input class="score-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" [ngModel]="fixture.homeScore ?? ''" (ngModelChange)="fixture.homeScore = $event === '' ? null : +$event" placeholder="-" />
+          <span class="score-sep">–</span>
+          <input class="score-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" [ngModel]="fixture.awayScore ?? ''" (ngModelChange)="fixture.awayScore = $event === '' ? null : +$event" placeholder="-" />
+          <span class="team away-team">{{ fixture.away }}</span>
+        </div>
+        <div *ngIf="isDrawn(fixture)" class="et-row">
+          <label>Draw after 90 mins — who wins in extra time / penalties?</label>
+          <div class="et-buttons">
+            <button
+              class="et-btn"
+              [class.selected]="fixture.extraTimeWinner === fixture.home"
+              (click)="fixture.extraTimeWinner = fixture.home"
+            >{{ fixture.home }}</button>
+            <button
+              class="et-btn"
+              [class.selected]="fixture.extraTimeWinner === fixture.away"
+              (click)="fixture.extraTimeWinner = fixture.away"
+            >{{ fixture.away }}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="submit-area card">
+        <p *ngIf="!allKnockoutFilled" class="hint">Complete all fixtures (including extra-time winners for any draws) to continue.</p>
+        <p *ngIf="!name.trim() || !email.trim()" class="hint">Please enter your name and email above.</p>
+        <p *ngIf="knockoutSubmitError" class="error">Something went wrong — please try again.</p>
+
+        <button
+          *ngIf="!isLastRound"
+          class="btn-primary"
+          [disabled]="!allKnockoutFilled"
+          (click)="advanceRound()"
+        >
+          Next Round →
+        </button>
+
+        <button
+          *ngIf="isLastRound"
+          class="btn-primary"
+          [disabled]="!allKnockoutFilled || !name.trim() || !email.trim() || knockoutSubmitting"
+          (click)="submitKnockouts()"
+        >
+          {{ knockoutSubmitting ? 'Submitting...' : 'Submit All Knockout Predictions' }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="knockoutSubmitted" class="card success-card">
+      <div class="success-icon">✅</div>
+      <h2>Knockout Predictions Submitted!</h2>
+      <p>Thanks <strong>{{ name }}</strong>, your knockout predictions have been sent. Good luck!</p>
+      <button class="btn-secondary" (click)="resetAll()">Submit another entry</button>
+    </div>
+
+  </main>
+</div>
