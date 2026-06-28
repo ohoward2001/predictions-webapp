@@ -30,11 +30,12 @@
       <ul *ngIf="knockouts">
         <li>You will now predict the scores for the whole knockout stage right the way through to the final</li>
         <li>Score predictions are after 90 minutes so draws are still possible</li>
-        <li>For the Round of 16 the same scoring rules apply (10 for correct score, 5 for correct result and 1 bonus point for the right number of goals scored by only one of the teams)</li>
-        <li>For the quarter finals onwards, bonus points are awarded before a ball is kicked for each correct team you have playing in the game (5 points for one correct team, 10 for both)</li>
-        <li>You can still score points if only one of the teams was correctly predicted to be in the match. E.g. you correctly predicted England in the quarter final but got their opponent wrong. If you predicted England to beat Spain 4-0, but England beat Poland 4-0 instead, you cannot get the usual 10 points because you didn't have both teams correct but you will get 6 points for a correct result (England will win in the quarter final) and correct number of England goals scored (4). You cannot get a bonus point for getting the correct number of goals scored by a team you did not predict would be in the game. </li>
+        <li>For the Round of 32 the same scoring rules apply (10 for correct score, 5 for correct result and 1 bonus point for the right number of goals scored by only one of the teams)</li>
+        <li>For the Round of 16 onwards, bonus points are awarded before a ball is kicked for each correct team you have playing in the game (5 points for one correct team, 10 for both)</li>
+        <li>You can still score points if only one of the teams was correctly predicted to be in the match. E.g. you correctly predicted England in the quarter final but got their opponent wrong. If you predicted England to beat Spain 4-0, but England beat France 4-0 instead, you cannot get the usual 10 points because you didn't have both teams correct but you will get 6 points for a correct result (England will win in the quarter final) and correct number of England goals scored (4). You cannot get a bonus point for getting the correct number of goals scored by a team you did not predict would be in the game. </li>
         <li>When a match occurs where you predicted neither team you cannot score any points.</li>
         <li>A final 5 point bonus is awarded for predicting the winner of the tournament (if you put the final to be a draw after 90 mins please also put who you think will win in extra time).</li>
+        <li>If points are tied at the end, the player with the most correct scores over the whole tournament wins.</li>
       </ul>
       <h2>Thank you for playing! Click start to enter predictions form</h2>
       <button class="btn-primary" (click)="goToStart()">Start</button>
@@ -121,10 +122,6 @@
           <label>Name</label>
           <input type="text" [(ngModel)]="name" placeholder="Your name" />
         </div>
-        <div class="field-row">
-          <label>Email</label>
-          <input type="email" [(ngModel)]="email" placeholder="your@email.com" />
-        </div>
       </div>
 
       <div class="round-progress">
@@ -142,7 +139,7 @@
         <p>Predict the score for each match after 90 minutes. If you predict a draw, you must also choose who wins in extra time / penalties.</p>
       </div>
 
-      <div *ngFor="let fixture of currentKnockoutFixtures; trackBy: trackById" class="fixture-row knockout-fixture">
+      <div *ngFor="let fixture of currentKnockoutFixturesSorted; trackBy: trackById" class="fixture-row knockout-fixture">
         <div class="fixture-scores">
           <span class="team home-team">{{ fixture.home }}</span>
           <input class="score-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" [ngModel]="fixture.homeScore ?? ''" (ngModelChange)="fixture.homeScore = $event === '' ? null : +$event" placeholder="-" />
@@ -169,7 +166,7 @@
 
       <div class="submit-area card">
         <p *ngIf="!allKnockoutFilled" class="hint">Complete all fixtures (including extra-time winners for any draws) to continue.</p>
-        <p *ngIf="!name.trim() || !email.trim()" class="hint">Please enter your name and email above.</p>
+        <p *ngIf="!name.trim()" class="hint">Please enter your name above.</p>
         <p *ngIf="knockoutSubmitError" class="error">Something went wrong — please try again.</p>
 
         <button
@@ -184,7 +181,7 @@
         <button
           *ngIf="isLastRound"
           class="btn-primary"
-          [disabled]="!allKnockoutFilled || !name.trim() || !email.trim() || knockoutSubmitting"
+          [disabled]="!allKnockoutFilled || !name.trim() || knockoutSubmitting"
           (click)="submitKnockouts()"
         >
           {{ knockoutSubmitting ? 'Submitting...' : 'Submit All Knockout Predictions' }}

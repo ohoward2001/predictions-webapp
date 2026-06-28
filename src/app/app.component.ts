@@ -20,6 +20,7 @@ export interface KnockoutFixture {
   homeScore: number | null;
   awayScore: number | null;
   extraTimeWinner: string | null;
+  sortOrder?: number;
 }
 
 type AppPage = 'rules' | 'group' | 'knockouts';
@@ -33,7 +34,7 @@ export class AppComponent {
   title = 'World Cup 2026 Predictions';
 
   // ── Toggle this to show knockout predictions instead of group stage ──
-  knockouts = false;
+  knockouts = true;
 
   page: AppPage = 'rules';
 
@@ -49,7 +50,6 @@ export class AppComponent {
   knockoutSubmitError = false;
 
   name = '';
-  email = '';
 
   readonly FORMSPREE = 'https://formspree.io/f/xlevoyko';
 
@@ -129,22 +129,22 @@ export class AppComponent {
   ];
 
   readonly initialR32: KnockoutFixture[] = [
-    { id: 1,  round: 'R32', home: 'Winner Group A',   away: 'Runner-up Group B',  homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 2,  round: 'R32', home: 'Winner Group C',   away: 'Runner-up Group D',  homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 3,  round: 'R32', home: 'Winner Group E',   away: 'Runner-up Group F',  homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 4,  round: 'R32', home: 'Winner Group G',   away: 'Runner-up Group H',  homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 5,  round: 'R32', home: 'Winner Group I',   away: 'Runner-up Group J',  homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 6,  round: 'R32', home: 'Winner Group K',   away: 'Runner-up Group L',  homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 7,  round: 'R32', home: 'Winner Group B',   away: 'Runner-up Group A',  homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 8,  round: 'R32', home: 'Winner Group D',   away: 'Runner-up Group C',  homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 9,  round: 'R32', home: 'Winner Group F',   away: 'Runner-up Group E',  homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 10, round: 'R32', home: 'Winner Group H',   away: 'Runner-up Group G',  homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 11, round: 'R32', home: 'Winner Group J',   away: 'Runner-up Group I',  homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 12, round: 'R32', home: 'Winner Group L',   away: 'Runner-up Group K',  homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 13, round: 'R32', home: '3rd Place Best 1', away: '3rd Place Best 2',   homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 14, round: 'R32', home: '3rd Place Best 3', away: '3rd Place Best 4',   homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 15, round: 'R32', home: '3rd Place Best 5', away: '3rd Place Best 6',   homeScore: null, awayScore: null, extraTimeWinner: null },
-    { id: 16, round: 'R32', home: '3rd Place Best 7', away: '3rd Place Best 8',   homeScore: null, awayScore: null, extraTimeWinner: null },
+    { id: 1,  round: 'R32', home: 'Germany',             away: 'Paraguay',             homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 3  },
+    { id: 2,  round: 'R32', home: 'France',              away: 'Sweden',               homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 6  },
+    { id: 3,  round: 'R32', home: 'South Africa',        away: 'Canada',               homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 1  },
+    { id: 4,  round: 'R32', home: 'Netherlands',         away: 'Morocco',              homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 4  },
+    { id: 5,  round: 'R32', home: 'Portugal',            away: 'Croatia',              homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 12 },
+    { id: 6,  round: 'R32', home: 'Spain',               away: 'Austria',              homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 11 },
+    { id: 7,  round: 'R32', home: 'USA',                 away: 'Bosnia & Herzegovina', homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 10 },
+    { id: 8,  round: 'R32', home: 'Belgium',             away: 'South Korea',          homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 9  },
+    { id: 9,  round: 'R32', home: 'Brazil',              away: 'Japan',                homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 2  },
+    { id: 10, round: 'R32', home: 'Ivory Coast',         away: 'Norway',               homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 5  },
+    { id: 11, round: 'R32', home: 'Mexico',              away: 'Ecuador',              homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 7  },
+    { id: 12, round: 'R32', home: 'England',             away: 'Senegal',              homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 8  },
+    { id: 13, round: 'R32', home: 'Argentina',           away: 'Cape Verde',           homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 15 },
+    { id: 14, round: 'R32', home: 'Australia',           away: 'Egypt',                homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 14 },
+    { id: 15, round: 'R32', home: 'Switzerland',         away: 'Iran',                 homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 13 },
+    { id: 16, round: 'R32', home: 'Colombia',            away: 'Ghana',                homeScore: null, awayScore: null, extraTimeWinner: null, sortOrder: 16 },
   ];
 
   knockoutFixturesByRound: { [round: string]: KnockoutFixture[] } = {
@@ -156,6 +156,10 @@ export class AppComponent {
 
   get currentKnockoutFixtures(): KnockoutFixture[] {
     return this.knockoutFixturesByRound[this.knockoutRound] || [];
+  }
+
+  get currentKnockoutFixturesSorted(): KnockoutFixture[] {
+    return [...this.currentKnockoutFixtures].sort((a, b) => (a.sortOrder ?? a.id) - (b.sortOrder ?? b.id));
   }
 
   get roundLabel(): string {
@@ -226,7 +230,6 @@ export class AppComponent {
 
   resetAll(): void {
     this.name = '';
-    this.email = '';
     this.submitted = false;
     this.submitting = false;
     this.submitError = false;
@@ -244,6 +247,10 @@ export class AppComponent {
     return this.groupFixtures.map(f => `${f.homeScore},${f.awayScore}`).join('\n');
   }
 
+  buildGroupReadable(): string {
+    return this.groupFixtures.map(f => `${f.home} ${f.homeScore}-${f.awayScore} ${f.away}`).join('\n');
+  }
+
   buildKnockoutCsv(): string {
     const lines: string[] = [];
     for (const round of this.knockoutRounds) {
@@ -251,7 +258,27 @@ export class AppComponent {
       if (!fixtures.length) break;
       lines.push(`--- ${this.labelFor(round)} ---`);
       for (const f of fixtures) {
-        let line = `${f.home} vs ${f.away}: ${f.homeScore},${f.awayScore}`;
+        const line = round === 'R32'
+          ? `${f.homeScore},${f.awayScore}`
+          : `${f.home.toUpperCase()},${f.away.toUpperCase()},${f.homeScore},${f.awayScore}`;
+        lines.push(line);
+      }
+      if (round === 'Final') {
+        const final = fixtures[0];
+        lines.push(this.winnerOf(final).toUpperCase());
+      }
+    }
+    return lines.join('\n');
+  }
+
+  buildKnockoutReadable(): string {
+    const lines: string[] = [];
+    for (const round of this.knockoutRounds) {
+      const fixtures = this.knockoutFixturesByRound[round] || [];
+      if (!fixtures.length) break;
+      lines.push(`--- ${this.labelFor(round)} ---`);
+      for (const f of fixtures) {
+        let line = `${f.home} ${f.homeScore}-${f.awayScore} ${f.away}`;
         if (f.homeScore === f.awayScore && f.extraTimeWinner) line += ` (ET/pens: ${f.extraTimeWinner})`;
         lines.push(line);
       }
@@ -267,6 +294,7 @@ export class AppComponent {
     body.append('name', this.name);
     body.append('stage', 'Group Stage');
     body.append('predictions', this.buildGroupCsv());
+    body.append('predictions_readable', this.buildGroupReadable());
     this.http.post(this.FORMSPREE, body).subscribe({
       next: () => { this.submitting = false; this.submitted = true; },
       error: () => { this.submitting = false; this.submitError = true; }
@@ -274,14 +302,14 @@ export class AppComponent {
   }
 
   submitKnockouts(): void {
-    if (!this.name.trim() || !this.email.trim()) return;
+    if (!this.name.trim()) return;
     this.knockoutSubmitting = true;
     this.knockoutSubmitError = false;
     const body = new FormData();
     body.append('name', this.name);
-    body.append('email', this.email);
     body.append('stage', 'Knockout Stage');
     body.append('predictions', this.buildKnockoutCsv());
+    body.append('predictions_readable', this.buildKnockoutReadable());
     this.http.post(this.FORMSPREE, body).subscribe({
       next: () => { this.knockoutSubmitting = false; this.knockoutSubmitted = true; },
       error: () => { this.knockoutSubmitting = false; this.knockoutSubmitError = true; }
